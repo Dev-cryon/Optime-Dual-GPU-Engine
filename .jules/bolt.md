@@ -1,0 +1,3 @@
+## 2024-05-24 - [VRAM Fragmentation in KV Cache Initialization]
+**Learning:** Calling `cudaMalloc` in a loop for each individual layer's KV cache creates VRAM fragmentation, increases initialization overhead, and defeats the stated purpose of "contiguous VRAM" allocation.
+**Action:** Always allocate a single, massive contiguous block of VRAM upfront using one `cudaMalloc` call, then use pointer arithmetic to slice it into smaller blocks for individual layers. This guarantees true contiguous memory and drastically reduces API overhead.
